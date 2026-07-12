@@ -46,13 +46,15 @@
 
   --radius: 0.5rem;                                /* 8px — karty; md ≈ 6px tlačidlá */
 
-  --sidebar: oklch(0.219 0.036 264.4);             /* brand navy #121a2b */
-  --sidebar-foreground: oklch(0.928 0.006 264.5);
+  /* Sidebar v light zámerne svetlý (nie navy) — appky v ňom bežne používajú
+     text-muted-foreground/text-foreground, ktoré sú v light tmavé. */
+  --sidebar: oklch(0.985 0.002 247.8);             /* gray-50 */
+  --sidebar-foreground: oklch(0.278 0.030 256.8);
   --sidebar-primary: oklch(0.492 0.131 147.5);
   --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.28 0.038 264.4);
-  --sidebar-accent-foreground: oklch(0.985 0.002 247.8);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-accent: oklch(0.982 0.018 155.8);      /* green-soft */
+  --sidebar-accent-foreground: oklch(0.431 0.113 147.6);
+  --sidebar-border: oklch(0.928 0.006 264.5);
   --sidebar-ring: oklch(0.492 0.131 147.5);
 }
 
