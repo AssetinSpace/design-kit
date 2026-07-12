@@ -1,0 +1,22 @@
+{
+  "name": "@assetinspace/design-kit",
+  "version": "0.1.0",
+  "description": "assetin design kit — zdieľané brand tokeny, CSS primitívy a logá pre appky AssetinSpace (ArchiveApp, AIMviewer, …)",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AssetinSpace/design-kit.git"
+  },
+  "files": [
+    "css",
+    "assets",
+    "tokens.json"
+  ],
+  "exports": {
+    "./css/tokens.css": "./css/tokens.css",
+    "./css/archive.css": "./css/archive.css",
+    "./css/shadcn.css": "./css/shadcn.css",
+    "./tokens.json": "./tokens.json",
+    "./assets/*": "./assets/*"
+  }
+}

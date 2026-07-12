@@ -1,0 +1,95 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   assetin design kit — vrstva 1b: shadcn/Tailwind adaptér
+   Mapuje assetin brand tokeny na shadcn CSS premenné (oklch).
+   Prvý konzument: AIMviewer (Next.js + Tailwind v4 + shadcn).
+
+   Použitie v app/globals.css — importuj PO shadcn základe:
+     @import "tailwindcss";
+     @import "shadcn/tailwind.css";
+     @import "@assetinspace/design-kit/css/shadcn.css";
+
+   Oklch hodnoty sú prepočty hex tokenov z tokens.css (zdroj pravdy);
+   tento súbor je samostatný — tokens.css netreba importovať.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Inter — brand font (appka si ho musí načítať, napr. next/font) */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --background: oklch(0.985 0.002 247.8);          /* gray-50 */
+  --foreground: oklch(0.278 0.030 256.8);          /* gray-800 */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.278 0.030 256.8);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.278 0.030 256.8);
+
+  --primary: oklch(0.492 0.131 147.5);             /* assetin green #1a7431 */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.967 0.003 264.5);           /* gray-100 */
+  --secondary-foreground: oklch(0.278 0.030 256.8);
+  --muted: oklch(0.967 0.003 264.5);
+  --muted-foreground: oklch(0.551 0.023 264.4);    /* gray-500 */
+  --accent: oklch(0.982 0.018 155.8);              /* green-soft #f0fdf4 */
+  --accent-foreground: oklch(0.431 0.113 147.6);   /* green-hover */
+  --destructive: oklch(0.577 0.215 27.3);          /* #dc2626 */
+
+  --border: oklch(0.928 0.006 264.5);              /* gray-200 */
+  --input: oklch(0.872 0.009 258.3);               /* gray-300 */
+  --ring: oklch(0.492 0.131 147.5);                /* focus = brand green */
+
+  /* Kategorická škála pre grafy: green / blue / amber / navy / gray */
+  --chart-1: oklch(0.492 0.131 147.5);
+  --chart-2: oklch(0.546 0.215 262.9);
+  --chart-3: oklch(0.75 0.14 85);
+  --chart-4: oklch(0.219 0.036 264.4);
+  --chart-5: oklch(0.551 0.023 264.4);
+
+  --radius: 0.5rem;                                /* 8px — karty; md ≈ 6px tlačidlá */
+
+  --sidebar: oklch(0.219 0.036 264.4);             /* brand navy #121a2b */
+  --sidebar-foreground: oklch(0.928 0.006 264.5);
+  --sidebar-primary: oklch(0.492 0.131 147.5);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.28 0.038 264.4);
+  --sidebar-accent-foreground: oklch(0.985 0.002 247.8);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.492 0.131 147.5);
+}
+
+.dark {
+  --background: oklch(0.185 0.032 262);            /* ~#0d1420 navy pozadie */
+  --foreground: oklch(0.928 0.006 264.5);          /* gray-200 */
+  --card: oklch(0.245 0.036 262);                  /* ~#182338 */
+  --card-foreground: oklch(0.928 0.006 264.5);
+  --popover: oklch(0.245 0.036 262);
+  --popover-foreground: oklch(0.928 0.006 264.5);
+
+  --primary: oklch(0.62 0.13 147.5);               /* zosvetlená brand green */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.29 0.038 262);
+  --secondary-foreground: oklch(0.985 0.002 247.8);
+  --muted: oklch(0.29 0.038 262);
+  --muted-foreground: oklch(0.714 0.019 261.3);    /* gray-400 */
+  --accent: oklch(0.29 0.06 152);                  /* tmavá zelenkastá */
+  --accent-foreground: oklch(0.871 0.136 154.4);
+  --destructive: oklch(0.704 0.191 22.2);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.62 0.13 147.5);
+
+  --chart-1: oklch(0.62 0.13 147.5);
+  --chart-2: oklch(0.65 0.17 262.9);
+  --chart-3: oklch(0.8 0.14 85);
+  --chart-4: oklch(0.714 0.019 261.3);
+  --chart-5: oklch(0.871 0.136 154.4);
+
+  --sidebar: oklch(0.219 0.036 264.4);
+  --sidebar-foreground: oklch(0.928 0.006 264.5);
+  --sidebar-primary: oklch(0.62 0.13 147.5);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.28 0.038 264.4);
+  --sidebar-accent-foreground: oklch(0.985 0.002 247.8);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.62 0.13 147.5);
+}
