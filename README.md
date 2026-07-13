@@ -14,8 +14,9 @@ typografie, tlačidiel, inputov, kariet a badges v light aj dark režime.
 | `css/tokens.css` | 0 — tokeny | CSS custom properties (`--ds-*`): farby, typografia, radius, spacing, touch targets. Light (`:root`) + dark (`.dark` / `[data-theme="dark"]`). **Zdroj pravdy.** |
 | `tokens.json` | 0 — tokeny | Strojovo čitateľná kópia tokenov (skripty, generátory, ETL). Drž v sync s `tokens.css`. |
 | `css/archive.css` | 1a — plain CSS | Primitívy pre appky bez frameworku (`.btn-*`, `.card`, `.badge-*`, `.fab`, modaly, formy, layout) + aliasy legacy premenných `--color-*` ArchiveAppu. Vyžaduje `tokens.css`. |
+| `css/graphics.css` | 1c — brand grafika | Grafické doplnky (`.brand-banner`, `.brand-wedge`, `.blob*`, `.brand-stat`, `.brand-callout`, `.brand-hl`, textové logo `.brand-logo`, animované `.logo-dot`). Vyžaduje `tokens.css` (najmä `--ds-brand-green-grad`, `--ds-text-3xl`). |
 | `css/shadcn.css` | 1b — shadcn/Tailwind | Mapovanie brandu na shadcn premenné v oklch (light + dark). Samostatný súbor — `tokens.css` netreba. |
-| `assets/` | — | Logá (`assetin-logo.png`, `assetin-mark.png`), favicony (32/64/180 px). |
+| `assets/` | — | Logá (`assetin-logo.png` + `assetin-logo-inverse.png`, `assetin-mark.png` + `assetin-mark-inverse.png`), favicony (32/64/180 px). Inverzné varianty sú **zelené** — biely favicon cez `filter: grayscale(1) brightness(3)`. |
 
 ## Inštalácia
 
@@ -72,6 +73,6 @@ Tokeny aj oba adaptéry na to reagujú automaticky.
 ## Roadmap
 
 - [ ] SVG prekreslenie loga (zdroj je zatiaľ len PNG)
-- [ ] Biela/inverzná varianta loga pre tmavé pozadia (dnešný tmavý text je na navy nečitateľný)
+- [x] Biela/inverzná varianta loga pre tmavé pozadia (`*-inverse.png` + textový wordmark `.brand-logo`)
 - [ ] GitHub Pages deploy showcase stránky
 - [ ] Vrstva 2: zdieľané React komponenty (keď bude ≥3. React konzument)

@@ -15,6 +15,7 @@
   "exports": {
     "./css/tokens.css": "./css/tokens.css",
     "./css/archive.css": "./css/archive.css",
+    "./css/graphics.css": "./css/graphics.css",
     "./css/shadcn.css": "./css/shadcn.css",
     "./tokens.json": "./tokens.json",
     "./assets/*": "./assets/*"

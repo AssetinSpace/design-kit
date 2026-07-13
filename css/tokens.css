@@ -15,6 +15,9 @@
   --ds-brand-green-soft:   #f0fdf4; /* jemné pozadie (selected, success bg) */
   --ds-brand-navy:         #121a2b;
   --ds-brand-ink:          #1a1a1a;
+  /* Brand gradient (zelená hover → zelená) — pre bannery, bloby, akcenty (graphics.css) */
+  --ds-brand-green-grad: linear-gradient(90deg, var(--ds-brand-green-hover) 0%, var(--ds-brand-green) 100%);
+  --ds-slash-angle: 68deg; /* sklon diagonálneho rezu, ladí s italic "in" (voliteľné) */
 
   /* ── Neutrálna škála (gray) ────────────────────────────────────────────── */
   --ds-gray-50:  #f9fafb;
@@ -74,6 +77,7 @@
   --ds-text-lg:   18px;
   --ds-text-xl:   22px;
   --ds-text-2xl:  26px;
+  --ds-text-3xl:  32px;   /* brand štatistiky / hero číslice (graphics.css) */
   --ds-weight-normal:   400;
   --ds-weight-medium:   500;
   --ds-weight-semibold: 600;

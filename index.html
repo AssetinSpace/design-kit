@@ -7,6 +7,7 @@
 <link rel="icon" href="assets/favicon-32.png">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/archive.css">
+<link rel="stylesheet" href="css/graphics.css">
 <style>
   /* Štýly len pre showcase stránku — nie sú súčasťou kitu */
   .page-header {
@@ -60,12 +61,56 @@
 
   <section>
     <h2>Logá</h2>
+
+    <h3>Textový wordmark (<code>.brand-logo</code>)</h3>
+    <div class="logo-tiles">
+      <div class="logo-tile logo-tile--light"><span class="brand-logo"><span class="a">asset</span><span class="i">in</span></span></div>
+      <div class="logo-tile logo-tile--dark"><span class="brand-logo on-navy"><span class="a">asset</span><span class="i">in</span></span></div>
+      <div class="logo-tile logo-tile--light"><span class="brand-logo"><span class="a">asset</span><span class="i">in</span><span class="dom">.space</span></span></div>
+    </div>
+    <p class="muted" style="margin-top: 8px;">Prednostne čistý editovateľný text: <code>.a</code> = bold navy, <code>.i</code> = tenší zelený dodatok, <code>.dom</code> = doména. Rovnaký vzor pre produkty (assetinformation, assetinsight, …).</p>
+
+    <h3 style="margin-top: 20px;">Obrázkové logo + mark</h3>
     <div class="logo-tiles">
       <div class="logo-tile logo-tile--light"><img src="assets/assetin-logo.png" alt="assetin logo"></div>
-      <div class="logo-tile logo-tile--dark"><img src="assets/assetin-logo.png" alt="assetin logo na navy"></div>
+      <div class="logo-tile logo-tile--dark"><img src="assets/assetin-logo-inverse.png" alt="assetin logo (biela varianta) na navy"></div>
       <div class="logo-tile logo-tile--muted"><img src="assets/assetin-mark.png" alt="assetin mark"></div>
     </div>
-    <p class="muted" style="margin-top: 8px;">assets/assetin-logo.png (1953×803) · assets/assetin-mark.png (717×769) · favicony 32/64/180 px. SVG zdroj zatiaľ neexistuje (roadmap). ⚠️ Tmavý text loga je na navy/dark pozadí nečitateľný — chýba biela varianta (roadmap).</p>
+
+    <h3 style="margin-top: 20px;">Favicon / app ikona</h3>
+    <div class="logo-tiles">
+      <div class="logo-tile" style="background: var(--ds-brand-green);"><img src="assets/assetin-mark-inverse.png" alt="favicon zelený" style="height:48px; filter:grayscale(1) brightness(3);"></div>
+      <div class="logo-tile" style="background: var(--ds-brand-navy);"><img src="assets/assetin-mark.png" alt="favicon navy" style="height:48px;"></div>
+      <div class="logo-tile logo-tile--light"><img src="assets/assetin-mark.png" alt="favicon svetlý" style="height:48px;"></div>
+    </div>
+    <p class="muted" style="margin-top: 8px;">assets/assetin-logo.png + inverzná biela varianta · assetin-mark.png + inverzná · favicony 32/64/180 px. ⚠️ Inverzný mark je zelený — biely favicon cez <code>filter: grayscale(1) brightness(3)</code>. SVG zdroj: roadmap.</p>
+  </section>
+
+  <section>
+    <h2>Brand grafika <span class="muted" style="font-size: var(--ds-text-sm);">(graphics.css)</span></h2>
+
+    <div class="brand-banner slash-left" style="margin-bottom: var(--ds-space-4);">
+      <div><strong style="font-size: var(--ds-text-lg);">Digitálny pasport budov</strong><div style="opacity:.9;">Banner s diagonálnym rezom · <code style="color:inherit;">.brand-banner.slash-left</code></div></div>
+    </div>
+
+    <div class="demo-grid" style="margin-bottom: var(--ds-space-4);">
+      <div class="brand-stat"><span class="num">418</span><span class="lbl">naskenovaných priestorov</span></div>
+      <div class="brand-callout">„Jeden model, jedna pravda o budove." <span class="brand-hl">brand-hl</span></div>
+    </div>
+
+    <div class="blob-stage lg" style="margin-bottom: var(--ds-space-4);">
+      <div class="blob left"></div>
+      <div class="blob-content right"><h4 style="color: var(--ds-text-strong);">Bloby</h4><p>ukotvené k okraju · <code>.blob-stage</code></p></div>
+    </div>
+
+    <div class="row" style="align-items: stretch; gap: var(--ds-space-4);">
+      <span class="brand-pill">Navy pill</span>
+      <div class="brand-dot"></div>
+      <div class="brand-dot ring"></div>
+      <div class="brand-card" style="flex: 1; min-width: 220px;"><strong>Karta s rohovým akcentom</strong><div class="muted"><code>.brand-card</code></div></div>
+    </div>
+    <div class="brand-divider" style="margin-top: var(--ds-space-4);"></div>
+    <p class="muted" style="margin-top: 8px;">Ďalšie triedy: <code>.brand-wedge</code>, <code>.brand-ribbon</code>, <code>.brand-texture</code>, <code>.brand-hl-anim</code> (animovaný gradient text), <code>.logo-dot</code> (blikajúca bodka animovaného loga).</p>
   </section>
 
   <section>

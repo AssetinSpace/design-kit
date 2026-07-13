@@ -1,0 +1,97 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   assetin design kit — graphics.css
+   Brand grafické doplnky: bannery, diagonálne rezy, bloby, karty, highlight,
+   textové logo a animované logo. Všetko na --ds-* tokenoch.
+
+   POZOR: token --ds-brand-green-grad patrí do css/tokens.css (viď tokens-additions.css).
+   Tento súbor pridaj do agregátora štýlov (styles.css / index) ZA tokens.css a base.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Výplňový banner s diagonálnym rezom ─────────────────────────────────── */
+.brand-banner { position: relative; display: flex; align-items: center; min-height: 96px; padding: var(--ds-space-6) var(--ds-space-8); color: var(--ds-text-on-brand); background: var(--ds-brand-green-grad); border-radius: var(--ds-radius-lg); overflow: hidden; }
+.brand-banner > * { position: relative; z-index: 1; }
+.brand-banner.slash-left { clip-path: polygon(72px 0, 100% 0, 100% 100%, 0 100%); padding-left: 96px; }
+.brand-banner.slash-both { clip-path: polygon(72px 0, 100% 0, calc(100% - 72px) 100%, 0 100%); padding-left: 96px; }
+.brand-banner.navy { background: var(--ds-brand-navy); }
+.brand-banner.soft { background: var(--ds-brand-green-soft); color: var(--ds-text-strong); }
+
+/* ── Diagonálny klin (akcent / oddeľovač) ────────────────────────────────── */
+.brand-wedge { width: 100%; height: 56px; background: var(--ds-brand-green-grad); clip-path: polygon(0 0, 100% 0, 100% 100%, 8% 100%); border-radius: var(--ds-radius-md); }
+
+/* ── Navy pill / blob ────────────────────────────────────────────────────── */
+.brand-pill { display: inline-flex; align-items: center; gap: var(--ds-space-2); padding: var(--ds-space-3) var(--ds-space-5); background: var(--ds-brand-navy); color: var(--ds-white); border-radius: 999px; font-weight: var(--ds-weight-semibold); }
+
+/* ── Dekoratívny kruh / prstenec ─────────────────────────────────────────── */
+.brand-dot { width: 120px; height: 120px; border-radius: 50%; background: var(--ds-brand-green-grad); }
+.brand-dot.ring { background: transparent; border: 10px solid var(--ds-brand-green); }
+.brand-dot.navy { background: var(--ds-brand-navy); }
+
+/* ── Karta s rohovým akcentom ────────────────────────────────────────────── */
+.brand-card { position: relative; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); padding: var(--ds-space-5); padding-right: calc(var(--ds-space-5) + 40px); overflow: hidden; }
+.brand-card::before { content: ""; position: absolute; top: 0; right: 0; width: 88px; height: 88px; background: var(--ds-brand-green-grad); clip-path: polygon(100% 0, 100% 100%, 0 0); }
+.brand-card.navy::before { background: var(--ds-brand-navy); }
+
+/* ── Rohová stužka (ribbon) ──────────────────────────────────────────────── */
+.brand-ribbon { position: absolute; top: 14px; right: -34px; transform: rotate(45deg); background: var(--ds-brand-green); color: var(--ds-white); font-size: var(--ds-text-xs); font-weight: var(--ds-weight-semibold); letter-spacing: .04em; text-transform: uppercase; padding: 4px 40px; }
+
+/* ── Štatistický blok ────────────────────────────────────────────────────── */
+.brand-stat { display: flex; flex-direction: column; gap: 2px; padding: var(--ds-space-4) var(--ds-space-5); border-left: 5px solid var(--ds-brand-green); background: var(--ds-brand-green-soft); border-radius: 0 var(--ds-radius-md) var(--ds-radius-md) 0; }
+.brand-stat .num { font-size: var(--ds-text-3xl); font-weight: var(--ds-weight-bold); color: var(--ds-brand-navy); line-height: 1; }
+.brand-stat .lbl { font-size: var(--ds-text-sm); color: var(--ds-text-muted); }
+
+/* ── Tenký diagonálny oddeľovač ──────────────────────────────────────────── */
+.brand-divider { height: 6px; width: 100%; background: var(--ds-brand-green-grad); clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%); border-radius: 3px; }
+
+/* ── Callout / citát ─────────────────────────────────────────────────────── */
+.brand-callout { position: relative; padding: var(--ds-space-5) var(--ds-space-6); background: var(--ds-surface-raised); border-radius: var(--ds-radius-lg); border-left: 5px solid var(--ds-brand-green); font-size: var(--ds-text-lg); color: var(--ds-text-strong); }
+
+/* ── Bodkovaná textúra (hero pozadie) ────────────────────────────────────── */
+.brand-texture { min-height: 120px; border-radius: var(--ds-radius-lg); background-color: var(--ds-brand-navy); background-image: radial-gradient(var(--ds-brand-green) 1.5px, transparent 1.5px); background-size: 18px 18px; }
+
+/* ── Zaoblené bloby ukotvené k okraju ────────────────────────────────────── */
+.blob-stage { position: relative; height: 140px; border-radius: var(--ds-radius-lg); overflow: hidden; background: var(--ds-surface-raised); border: 1px solid var(--ds-border); }
+.blob-stage.lg { height: 220px; }
+.blob-stage.xl { height: 300px; }
+.blob { position: absolute; }
+.blob.right { top: 0; bottom: 0; right: 0; width: 45%; background: var(--ds-brand-navy); border-top-left-radius: 999px; border-bottom-left-radius: 999px; }
+.blob.left { top: 0; bottom: 0; left: 0; width: 45%; background: var(--ds-brand-green); border-top-right-radius: 999px; border-bottom-right-radius: 999px; }
+.blob.top { top: 0; left: 0; right: 0; height: 55%; background: var(--ds-brand-green-grad); border-bottom-left-radius: 999px; border-bottom-right-radius: 999px; }
+.blob.bottom { bottom: 0; left: 0; right: 0; height: 55%; background: var(--ds-brand-navy); border-top-left-radius: 999px; border-top-right-radius: 999px; }
+.blob.corner-tr { top: 0; right: 0; width: 55%; height: 78%; background: var(--ds-brand-green); border-bottom-left-radius: 999px; }
+.blob.corner-bl { bottom: 0; left: 0; width: 55%; height: 78%; background: var(--ds-brand-navy); border-top-right-radius: 999px; }
+.blob.accent { z-index: 1; opacity: .92; }
+/* voľné kruhy na prekrývanie (plné farby, jeden navrch druhého; rohové nad stredovými) */
+.blob-circle { position: absolute; border-radius: 50%; }
+/* textová vrstva navrch blobov */
+.blob-content { position: absolute; z-index: 3; padding: var(--ds-space-6) var(--ds-space-8); max-width: 62%; }
+.blob-content.right { right: 0; text-align: right; }
+.blob-content h4 { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-2xl); font-weight: var(--ds-weight-bold); line-height: 1.15; }
+.blob-content p { margin: 0; font-size: var(--ds-text-md); opacity: .9; }
+
+/* ── Zvýraznenie textu (gradientový highlight) ───────────────────────────── */
+.brand-hl { background: linear-gradient(90deg, var(--ds-brand-green), var(--ds-brand-navy)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: var(--ds-weight-bold); }
+.brand-hl-anim { display: inline-block; font-weight: var(--ds-weight-bold); background: linear-gradient(90deg, var(--ds-brand-green), var(--ds-brand-navy), var(--ds-brand-green)); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: brand-hl-flow 5s linear infinite; }
+@keyframes brand-hl-flow { 0% { background-position: 0% 50%; } 100% { background-position: 220% 50%; } }
+@media (prefers-reduced-motion: reduce) { .brand-hl-anim { animation: none; } }
+
+/* ── Textové logo (wordmark) ─────────────────────────────────────────────── */
+/* Použitie: <span class="brand-logo"><span class="a">asset</span><span class="i">in</span></span>
+   Vzor pre produkty: .a = bold navy základ, .i = tenší zelený dodatok
+   (assetin, assetinformation, assetinsight …). .dom = doménová prípona (napr. .space). */
+.brand-logo { font-family: var(--ds-font-sans); font-weight: 800; letter-spacing: -0.04em; font-size: 44px; line-height: 1; display: inline-flex; }
+.brand-logo .a { color: var(--ds-brand-navy); }
+.brand-logo .i { color: var(--ds-brand-green); font-weight: 500; }
+.brand-logo .dom { color: var(--ds-text-muted); font-weight: 400; }
+.brand-logo.on-navy .a { color: var(--ds-white); }
+.brand-logo.on-navy .i { color: #3db35f; }
+.brand-logo.on-navy .dom { color: var(--ds-gray-400); }
+.brand-logo.stacked { flex-direction: column; align-items: flex-start; line-height: 0.98; }
+.brand-logo.stacked.center { align-items: center; }
+
+/* ── Animované logo (typewriter, blikajúca bodka) ────────────────────────── */
+/* Štruktúra: assetin + [vkladané zelené písmená .i] + [.logo-dot "."] + [.dom "space"].
+   Bodka aj "space" ostávajú stále; písmená sa vkladajú medzi "in" a bodku.
+   Animáciu písania rieši JS v appke; tu je len blikanie bodky. */
+.logo-dot { color: var(--ds-text-muted); font-weight: 400; animation: logo-dot-blink 1s step-end infinite; }
+@keyframes logo-dot-blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .logo-dot { animation: none; } }
