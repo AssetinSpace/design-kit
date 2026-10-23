@@ -14,8 +14,9 @@ typografie, tlačidiel, inputov, kariet a badges v light aj dark režime.
 | `css/tokens.css` | 0 — tokeny | CSS custom properties (`--ds-*`): farby, typografia, radius, spacing, touch targets. Light (`:root`) + dark (`.dark` / `[data-theme="dark"]`). **Zdroj pravdy.** |
 | `tokens.json` | 0 — tokeny | Strojovo čitateľná kópia tokenov (skripty, generátory, ETL). Drž v sync s `tokens.css`. |
 | `css/archive.css` | 1a — plain CSS | Primitívy pre appky bez frameworku (`.btn-*`, `.card`, `.badge-*`, `.fab`, modaly, formy, layout) + aliasy legacy premenných `--color-*` ArchiveAppu. Vyžaduje `tokens.css`. |
-| `css/graphics.css` | 1c — brand grafika | Grafické doplnky (`.brand-banner`, `.brand-wedge`, `.blob*`, `.brand-stat`, `.brand-callout`, `.brand-hl`, textové logo `.brand-logo`, animované `.logo-dot`). Vyžaduje `tokens.css` (najmä `--ds-brand-green-grad`, `--ds-text-3xl`). |
+| `css/graphics.css` | 1c — brand grafika | Grafické doplnky (`.brand-banner`, `.brand-wedge`, `.blob*`, `.brand-stat`, `.brand-callout`, `.brand-hl`, textové logo `.brand-logo`, animované logo s hranatou bodkou `.logo-dot`). Vyžaduje `tokens.css` (najmä `--ds-brand-green-grad`, `--ds-text-3xl`). |
 | `css/shadcn.css` | 1b — shadcn/Tailwind | Mapovanie brandu na shadcn premenné v oklch (light + dark). Samostatný súbor — `tokens.css` netreba. |
+| `js/logo-typewriter.js` | 1c — brand grafika | Typewriter animácia loga (assetin. → assetinsight. → assetinformation. → assetintelligence.). Plain script, definuje `window.assetinLogoTypewriter(el, { words, speed, hold })`, vracia `stop()`. Vyžaduje `graphics.css`. |
 | `assets/` | — | Logá (`assetin-logo.png` + `assetin-logo-inverse.png`, `assetin-mark.png` + `assetin-mark-inverse.png`), favicony (32/64/180 px). Inverzné varianty sú **zelené** — biely favicon cez `filter: grayscale(1) brightness(3)`. |
 
 ## Inštalácia

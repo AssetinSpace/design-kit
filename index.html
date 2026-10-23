@@ -70,6 +70,13 @@
     </div>
     <p class="muted" style="margin-top: 8px;">Prednostne čistý editovateľný text: <code>.a</code> = bold navy, <code>.i</code> = tenší zelený dodatok, <code>.dom</code> = doména. Rovnaký vzor pre produkty (assetinformation, assetinsight, …).</p>
 
+    <h3 style="margin-top: 20px;">Animované logo (<code>.logo-dot</code> + <code>js/logo-typewriter.js</code>)</h3>
+    <div class="logo-tiles">
+      <div class="logo-tile logo-tile--light"><span class="brand-logo" data-logo-typewriter><span class="a">asset</span><span class="i">in<span data-typed></span></span><span class="logo-dot" aria-hidden="true"></span></span></div>
+      <div class="logo-tile logo-tile--dark"><span class="brand-logo on-navy" data-logo-typewriter><span class="a">asset</span><span class="i">in<span data-typed></span></span><span class="logo-dot" aria-hidden="true"></span></span></div>
+    </div>
+    <p class="muted" style="margin-top: 8px;">Písmená sa vkladajú do <code>[data-typed]</code> medzi "in" a šedú hranatú bodku: assetin. → assetinsight. → assetinformation. → assetintelligence. Spustenie: <code>assetinLogoTypewriter(el, { words: ['', 'sight', 'formation', 'telligence'] })</code>.</p>
+
     <h3 style="margin-top: 20px;">Obrázkové logo + mark</h3>
     <div class="logo-tiles">
       <div class="logo-tile logo-tile--light"><img src="assets/assetin-logo.png" alt="assetin logo"></div>
@@ -110,7 +117,7 @@
       <div class="brand-card" style="flex: 1; min-width: 220px;"><strong>Karta s rohovým akcentom</strong><div class="muted"><code>.brand-card</code></div></div>
     </div>
     <div class="brand-divider" style="margin-top: var(--ds-space-4);"></div>
-    <p class="muted" style="margin-top: 8px;">Ďalšie triedy: <code>.brand-wedge</code>, <code>.brand-ribbon</code>, <code>.brand-texture</code>, <code>.brand-hl-anim</code> (animovaný gradient text), <code>.logo-dot</code> (blikajúca bodka animovaného loga).</p>
+    <p class="muted" style="margin-top: 8px;">Ďalšie triedy: <code>.brand-wedge</code>, <code>.brand-ribbon</code>, <code>.brand-texture</code>, <code>.brand-hl-anim</code> (animovaný gradient text), <code>.logo-dot</code> (blikajúca hranatá bodka animovaného loga).</p>
   </section>
 
   <section>
@@ -236,7 +243,9 @@
 
 <button class="fab" type="button" title="FAB — floating action button">+</button>
 
+<script src="js/logo-typewriter.js"></script>
 <script>
+document.querySelectorAll("[data-logo-typewriter]").forEach(function (el) { assetinLogoTypewriter(el); });
   const toggle = document.getElementById('theme-toggle');
   toggle.addEventListener('click', () => {
     const dark = document.documentElement.classList.toggle('dark');

@@ -78,9 +78,9 @@
 /* Použitie: <span class="brand-logo"><span class="a">asset</span><span class="i">in</span></span>
    Vzor pre produkty: .a = bold navy základ, .i = tenší zelený dodatok
    (assetin, assetinformation, assetinsight …). .dom = doménová prípona (napr. .space). */
-.brand-logo { font-family: var(--ds-font-sans); font-weight: 800; letter-spacing: -0.04em; font-size: 44px; line-height: 1; display: inline-flex; }
+.brand-logo { font-family: var(--ds-font-sans); font-weight: 700; letter-spacing: -0.02em; font-size: 44px; line-height: 1; display: inline-flex; align-items: baseline; }
 .brand-logo .a { color: var(--ds-brand-navy); }
-.brand-logo .i { color: var(--ds-brand-green); font-weight: 500; }
+.brand-logo .i { color: var(--ds-brand-green); font-weight: 400; }
 .brand-logo .dom { color: var(--ds-text-muted); font-weight: 400; }
 .brand-logo.on-navy .a { color: var(--ds-white); }
 .brand-logo.on-navy .i { color: #3db35f; }
@@ -88,10 +88,12 @@
 .brand-logo.stacked { flex-direction: column; align-items: flex-start; line-height: 0.98; }
 .brand-logo.stacked.center { align-items: center; }
 
-/* ── Animované logo (typewriter, blikajúca bodka) ────────────────────────── */
-/* Štruktúra: assetin + [vkladané zelené písmená .i] + [.logo-dot "."] + [.dom "space"].
-   Bodka aj "space" ostávajú stále; písmená sa vkladajú medzi "in" a bodku.
-   Animáciu písania rieši JS v appke; tu je len blikanie bodky. */
-.logo-dot { color: var(--ds-text-muted); font-weight: 400; animation: logo-dot-blink 1s step-end infinite; }
+/* ── Animované logo (typewriter, blikajúca hranatá bodka) ────────────────── */
+/* Štruktúra: <span class="brand-logo"><span class="a">asset</span><span class="i">in<span data-typed></span></span><span class="logo-dot"></span></span>
+   Písmená sa vkladajú do [data-typed] medzi "in" a bodku (assetin. → assetinsight. → …).
+   Bodka = šedá kocka hrúbky ťahu "i" (Inter 400 ≈ 0.088em), spodnou hranou na úpätí písma.
+   Animáciu písania rieši js/logo-typewriter.js; tu je len vzhľad a blikanie bodky. */
+.logo-dot { display: inline-block; width: 0.088em; height: 0.088em; margin-left: 0.05em; background: var(--ds-text-muted); transform: translateY(0.015em); animation: logo-dot-blink 1s step-end infinite; }
+.brand-logo.on-navy .logo-dot { background: var(--ds-gray-400); }
 @keyframes logo-dot-blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .logo-dot { animation: none; } }

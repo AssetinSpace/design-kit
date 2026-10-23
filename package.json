@@ -9,6 +9,7 @@
   },
   "files": [
     "css",
+    "js",
     "assets",
     "tokens.json"
   ],
@@ -17,6 +18,7 @@
     "./css/archive.css": "./css/archive.css",
     "./css/graphics.css": "./css/graphics.css",
     "./css/shadcn.css": "./css/shadcn.css",
+    "./js/logo-typewriter.js": "./js/logo-typewriter.js",
     "./tokens.json": "./tokens.json",
     "./assets/*": "./assets/*"
   }
